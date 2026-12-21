@@ -38,7 +38,7 @@
 #include "W25Q64.h"
 #include "string.h"
 #include "stdio.h"
-#include <stdarg.h> // °üº¬va_startµÄÍ·ÎÄ¼þ
+#include <stdarg.h> // ï¿½ï¿½ï¿½ï¿½va_startï¿½ï¿½Í·ï¿½Ä¼ï¿½
 #include "tjc_usart_hmi.h"
 #include "ROS2.h"
 #define FRAME_LENGTH 7
@@ -77,28 +77,28 @@ uint32_t Counter2[10] = {0};
 
 uint16_t device_id;
 
-uint8_t read_buf[10] = {0};//ÐÐ½ø·½Ê½¶ÁÈ¡Êý×é
-uint8_t read_buf1[10] = {0};//ÐÐ½ø¾àÀë¶ÁÈ¡Êý×é;
-uint8_t read_buf3[10] = {0};//°áÔËÎ»ÖÃ´æ´¢Êý×é;
+uint8_t read_buf[10] = {0};//ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½
+uint8_t read_buf1[10] = {0};//ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½;
+uint8_t read_buf3[10] = {0};//ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã´æ´¢ï¿½ï¿½ï¿½ï¿½;
 
-uint8_t write_buf[10] = {0};//1ÐÐ½ø·½Ê½´æ´¢Êý×é
-uint8_t write_buf1[10] = {0};//1ÐÐ½ø¾àÀë´æ´¢Êý×é;
-uint8_t write_buf3[10] = {0};//1°áÔËÎ»ÖÃ´æ´¢Êý×é;
+uint8_t write_buf[10] = {0};//1ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½
+uint8_t write_buf1[10] = {0};//1ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½;
+uint8_t write_buf3[10] = {0};//1ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã´æ´¢ï¿½ï¿½ï¿½ï¿½;
 
-uint8_t write_buf5[10] = {0};//2ÐÐ½ø·½Ê½´æ´¢Êý×é
-uint8_t write_buf6[10] = {0};//2ÐÐ½ø¾àÀë´æ´¢Êý×é;
-uint8_t write_buf7[10] = {0};//2°áÔËÎ»ÖÃ´æ´¢Êý×é;
+uint8_t write_buf5[10] = {0};//2ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½
+uint8_t write_buf6[10] = {0};//2ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½æ´¢ï¿½ï¿½ï¿½ï¿½;
+uint8_t write_buf7[10] = {0};//2ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã´æ´¢ï¿½ï¿½ï¿½ï¿½;
 
 uint32_t Usart_Counter = 0;
 uint8_t Usart_sendflag = 0;
 
-extern uint8_t way_buf[10];//ÐÐ½ø·½Ê½±¾µØ´æ´¢Êý×é
-extern uint8_t way_buf1[10];//ÐÐ½ø·½Ê½±¾µØ´æ´¢Êý×é2
-extern uint8_t way_buf2[10];//ÐÐ½ø·½Ê½±¾µØ´æ´¢Êý×é3
+extern uint8_t way_buf[10];//ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½
+extern uint8_t way_buf1[10];//ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½2
+extern uint8_t way_buf2[10];//ï¿½Ð½ï¿½ï¿½ï¿½Ê½ï¿½ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½3
 
-extern uint8_t down_buf[10];//°áÔËÎ»ÖÃ±¾µØ´æ´¢Êý×é
-extern uint8_t down_buf1[10];//°áÔËÎ»ÖÃ±¾µØ´æ´¢Êý×é2
-extern uint8_t down_buf2[10];//°áÔËÎ»ÖÃ±¾µØ´æ´¢Êý×é3
+extern uint8_t down_buf[10];//ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã±ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½
+extern uint8_t down_buf1[10];//ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã±ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½2
+extern uint8_t down_buf2[10];//ï¿½ï¿½ï¿½ï¿½Î»ï¿½Ã±ï¿½ï¿½Ø´æ´¢ï¿½ï¿½ï¿½ï¿½3
 
 extern uint8_t Car_mode;
 
@@ -111,8 +111,8 @@ uint8_t PS2_buf[1] = {0};
 uint8_t addr = 5;
 uint8_t sw1 =0 ,sw2 = 0,sw3 = 0,sw4 = 0;
 
-#define TEST_ADDRESS 0x1000  // ²âÊÔµØÖ·£¨È·±£ÔÚ²Á³ýµÄÉÈÇøÄÚ£©
-#define TEST_VALUE   10000   // ²âÊÔÖµ
+#define TEST_ADDRESS 0x1000  // ï¿½ï¿½ï¿½Ôµï¿½Ö·ï¿½ï¿½È·ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½
+#define TEST_VALUE   10000   // ï¿½ï¿½ï¿½ï¿½Öµ
 
 /* USER CODE END PD */
 
@@ -189,21 +189,21 @@ return ch;
 }
 
 void USART_SCREEN_write(uint8_t data) {
-    HAL_UART_Transmit(&huart3, &data, 1, 0xFFFF); // Ê¹ÓÃHAL¿â·¢ËÍµ¥¸ö×Ö½Ú
+    HAL_UART_Transmit(&huart3, &data, 1, 0xFFFF); // Ê¹ï¿½ï¿½HALï¿½â·¢ï¿½Íµï¿½ï¿½ï¿½ï¿½Ö½ï¿½
 }
 
-// ¸ñÊ½»¯×Ö·û´®²¢·¢ËÍµ½´®¿ÚÆÁ
-// ÐÞ¸ÄºóµÄScreenPrintfº¯Êý£¬Ö§³Ö¸ñÊ½»¯×Ö·û´®ºÍ±äÁ¿²åÈë
+// ï¿½ï¿½Ê½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Íµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+// ï¿½Þ¸Äºï¿½ï¿½ScreenPrintfï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö§ï¿½Ö¸ï¿½Ê½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½Í±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 void ScreenPrintf(const char *format, ...) {
-    uint8_t txt[128];  // Ôö¼Ó»º³åÇø´óÐ¡ÒÔÈÝÄÉ¸ñÊ½»¯ºóµÄ×Ö·û´®
+    uint8_t txt[128];  // ï¿½ï¿½ï¿½Ó»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½ï¿½É¸ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½
     uint8_t *txt_p;
     va_list args;
     
-    memset(txt, 0, sizeof(txt));  // Çå¿Õ»º³åÇø
+    memset(txt, 0, sizeof(txt));  // ï¿½ï¿½Õ»ï¿½ï¿½ï¿½ï¿½ï¿½
     
-    va_start(args, format);  // ³õÊ¼»¯¿É±ä²ÎÊýÁÐ±í
-    vsnprintf((char *)txt, sizeof(txt) - 1, format, args);  // Ê¹ÓÃ°²È«¸ñÊ½»¯º¯Êý
-    va_end(args);  // ÇåÀí¿É±ä²ÎÊýÁÐ±í
+    va_start(args, format);  // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½É±ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½
+    vsnprintf((char *)txt, sizeof(txt) - 1, format, args);  // Ê¹ï¿½Ã°ï¿½È«ï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    va_end(args);  // ï¿½ï¿½ï¿½ï¿½ï¿½É±ï¿½ï¿½ï¿½ï¿½ï¿½Ð±ï¿½
     
     txt_p = txt;
     while (*txt_p != '\0') {
@@ -211,7 +211,7 @@ void ScreenPrintf(const char *format, ...) {
         txt_p++;
     }
     
-    // ·¢ËÍ½áÊø·û£¨3¸ö0xFF£©
+    // ï¿½ï¿½ï¿½Í½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½3ï¿½ï¿½0xFFï¿½ï¿½
     USART_SCREEN_write(0xff);
     USART_SCREEN_write(0xff);
     USART_SCREEN_write(0xff);
@@ -279,17 +279,17 @@ int main(void)
   MX_NVIC_Init();
   /* USER CODE BEGIN 2 */
   
-__HAL_UART_ENABLE_IT(&huart1,UART_IT_IDLE);    //µ×ÅÌµç»ú
-  HAL_UART_Receive_IT(&huart1,&uart1_rxbuff,1);//²½½øµç»ú
-  HAL_UART_Receive_IT(&huart2,&uart2_rxbuff,1);//ÍÓÂÝÒÇ
-__HAL_UART_ENABLE_IT(&huart3,UART_IT_IDLE);    //´®¿ÚÆÁ
-  HAL_UART_Receive_IT(&huart3,&uart3_rxbuff,1);//´®¿ÚÆÁ
+__HAL_UART_ENABLE_IT(&huart1,UART_IT_IDLE);    //ï¿½ï¿½ï¿½Ìµï¿½ï¿½
+  HAL_UART_Receive_IT(&huart1,&uart1_rxbuff,1);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  HAL_UART_Receive_IT(&huart2,&uart2_rxbuff,1);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+__HAL_UART_ENABLE_IT(&huart3,UART_IT_IDLE);    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  HAL_UART_Receive_IT(&huart3,&uart3_rxbuff,1);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
   HAL_UART_Receive_IT(&huart6,&uart6_rxbuff ,1);//ROS2
   HAL_TIM_Base_Start_IT(&htim6);
   
   
-  HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1); //»úÐµ×¦¶æ»ú¿ªÆô
-  HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_2); //×ªÅÌ¶æ»ú¿ªÆô
+  HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_1); //ï¿½ï¿½Ðµ×¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+  HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_2); //×ªï¿½Ì¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 //void ShuJu_Xianshi(void);
   void W25Q64_Mode(void);
@@ -313,6 +313,7 @@ __HAL_UART_ENABLE_IT(&huart3,UART_IT_IDLE);    //´®¿ÚÆÁ
   { 
       if(Car_mode == 1)
       {
+          delay_us(100);
           
           ROS2_Mode();
           
@@ -431,7 +432,7 @@ void ROS2_Mode(void)
 }
 void W25Q64_Mode(void)
 {
-      if(HMI_FLAG == 1) //Çå³ýÊý¾Ý
+      if(HMI_FLAG == 1) //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
       {
           W25QXX_Erase_Sector(1);
           W25QXX_Erase_Sector(0);
@@ -442,7 +443,7 @@ void W25Q64_Mode(void)
       }
       
       
-      if(HMI_FLAG == 3) //Â·¾¶1¼ÇÂ¼
+      if(HMI_FLAG == 3) //Â·ï¿½ï¿½1ï¿½ï¿½Â¼
       {
           HMI_FLAG = 0;
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_RESET);
@@ -454,10 +455,10 @@ void W25Q64_Mode(void)
               Data_to_Taojinchi();
               HMI_FLAG = 0;
               PS2_GET();
-              Route_Planing();  //Â·¾¶¼Æ»®
+              Route_Planing();  //Â·ï¿½ï¿½ï¿½Æ»ï¿½
           }
           HMI_FLAG = 0;
-          W25QXX_Page_Program(write_buf, 0, 10);//Ð´Êý¾Ý
+          W25QXX_Page_Program(write_buf, 0, 10);//Ð´ï¿½ï¿½ï¿½ï¿½
           Do_Count = 0;
           //*****************TEST********************//
 //          ShuJu_Xianshi();
@@ -465,7 +466,7 @@ void W25Q64_Mode(void)
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_SET);
       }
       
-      if(HMI_FLAG == 4) //Â·¾¶2¼ÇÂ¼
+      if(HMI_FLAG == 4) //Â·ï¿½ï¿½2ï¿½ï¿½Â¼
       {
           HMI_FLAG = 0;
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_RESET);
@@ -477,10 +478,10 @@ void W25Q64_Mode(void)
               Data_to_Taojinchi();
               HMI_FLAG = 0;
               PS2_GET();
-              Route_Planing2();  //Â·¾¶¼Æ»®
+              Route_Planing2();  //Â·ï¿½ï¿½ï¿½Æ»ï¿½
           }
           HMI_FLAG = 0;
-          W25QXX_Page_Program(write_buf, 10, 10);//Ð´Êý¾Ý
+          W25QXX_Page_Program(write_buf, 10, 10);//Ð´ï¿½ï¿½ï¿½ï¿½
           Do_Count = 0;
           //*****************TEST********************//
 //          ShuJu_Xianshi();
@@ -488,7 +489,7 @@ void W25Q64_Mode(void)
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_SET);
       }
     
-      if(HMI_FLAG == 8) //Â·¾¶1ÐÐ½ø
+      if(HMI_FLAG == 8) //Â·ï¿½ï¿½1ï¿½Ð½ï¿½
       {
           HMI_FLAG = 0;
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_RESET);
@@ -539,7 +540,7 @@ void W25Q64_Mode(void)
       
       
       
-      if(HMI_FLAG == 9) //Â·¾¶2ÐÐ½ø
+      if(HMI_FLAG == 9) //Â·ï¿½ï¿½2ï¿½Ð½ï¿½
       {
           HMI_FLAG = 0;
           HAL_GPIO_WritePin(LED_GPIO_Port,LED_Pin,GPIO_PIN_RESET);
@@ -637,17 +638,17 @@ void W25Q64_Mode(void)
 //        }
 //    }
 //}
-//void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)//Ö¸Áî½ÓÊÜº¯Êý
+//void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)//Ö¸ï¿½ï¿½ï¿½ï¿½Üºï¿½ï¿½ï¿½
 //{
 //    
 //    
 //    
-////    if (huart->Instance == USART3) // Ìæ»»ÎªÊµ¼ÊÊ¹ÓÃµÄ´®¿Ú
+////    if (huart->Instance == USART3) // ï¿½æ»»ÎªÊµï¿½ï¿½Ê¹ï¿½ÃµÄ´ï¿½ï¿½ï¿½
 ////    {
-////        uint8_t data = USART3->DR; // »ñÈ¡½ÓÊÕµ½µÄÊý¾Ý
-////        USART_HMI(data);          // µ÷ÓÃ´¦Àíº¯Êý
+////        uint8_t data = USART3->DR; // ï¿½ï¿½È¡ï¿½ï¿½ï¿½Õµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+////        USART_HMI(data);          // ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 ////        
-////        // ÖØÐÂÊ¹ÄÜ½ÓÊÕÖÐ¶Ï
+////        // ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½Ü½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
 ////        HAL_UART_Receive_IT(huart, &rx_data, 1);
 ////    }
 //      
